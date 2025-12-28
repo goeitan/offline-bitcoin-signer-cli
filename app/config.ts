@@ -7,3 +7,10 @@ export interface SignerConfig {
   qrWidth: number;
 }
 
+export const DEFAULT_CONFIG: SignerConfig = {
+  addressType: 'bech32',
+  feeRate: 2,
+  network: 'mainnet',
+  qrWidth: 33,
+};
+
