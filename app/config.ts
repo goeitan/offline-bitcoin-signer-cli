@@ -28,3 +28,10 @@ export function parseNetwork(value: string): 'mainnet' | 'testnet' {
   throw new Error(`unsupported network: ${value}`);
 }
 
+export function parsePositiveNumber(value: string, label: string): number {
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed) || parsed <= 0) {
+    throw new Error(`${label} must be a positive number`);
+  }
+  return parsed;
+}
