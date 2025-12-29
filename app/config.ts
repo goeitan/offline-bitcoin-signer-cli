@@ -21,3 +21,10 @@ export function parseAddressType(value: string): AddressType {
   throw new Error(`unsupported address type: ${value}`);
 }
 
+export function parseNetwork(value: string): 'mainnet' | 'testnet' {
+  if (value === 'mainnet' || value === 'testnet') {
+    return value;
+  }
+  throw new Error(`unsupported network: ${value}`);
+}
+
