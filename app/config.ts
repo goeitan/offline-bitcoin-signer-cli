@@ -14,3 +14,10 @@ export const DEFAULT_CONFIG: SignerConfig = {
   qrWidth: 33,
 };
 
+export function parseAddressType(value: string): AddressType {
+  if (value === 'bech32' || value === 'legacy' || value === 'multisig') {
+    return value;
+  }
+  throw new Error(`unsupported address type: ${value}`);
+}
+
