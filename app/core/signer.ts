@@ -11,3 +11,9 @@ export interface TxInput {
   sequence?: number;
 }
 
+export interface TxOutput {
+  address: string;
+  value: number;
+  scriptType: AddressType;
+}
+
