@@ -43,3 +43,4 @@ export interface VerificationReport {
   reasons: string[];
 }
 
+const MAX_MONEY = 21_000_000 * 100_000_000;
