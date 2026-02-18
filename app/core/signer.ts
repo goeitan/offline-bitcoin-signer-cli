@@ -17,3 +17,10 @@ export interface TxOutput {
   scriptType: AddressType;
 }
 
+export interface Transaction {
+  version: number;
+  locktime: number;
+  inputs: TxInput[];
+  outputs: TxOutput[];
+}
+
