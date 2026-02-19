@@ -61,3 +61,9 @@ export function validateTransaction(tx: Transaction): string[] {
   }
   if (!Number.isInteger(tx.locktime) || tx.locktime < 0) {
     reasons.push('locktime must be a non-negative integer');
+  }
+  if (tx.inputs.length === 0) {
+    reasons.push('transaction needs at least one input');
+  }
+  if (tx.outputs.length === 0) {
+    reasons.push('transaction needs at least one output');
