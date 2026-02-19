@@ -54,3 +54,10 @@ export function normalizeHex(value: string): string {
   return trimmed;
 }
 
+export function validateTransaction(tx: Transaction): string[] {
+  const reasons: string[] = [];
+  if (!Number.isInteger(tx.version) || tx.version < 1) {
+    reasons.push('version must be a positive integer');
+  }
+  if (!Number.isInteger(tx.locktime) || tx.locktime < 0) {
+    reasons.push('locktime must be a non-negative integer');
