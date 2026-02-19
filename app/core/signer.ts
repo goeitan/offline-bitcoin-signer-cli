@@ -46,3 +46,11 @@ export interface VerificationReport {
 const MAX_MONEY = 21_000_000 * 100_000_000;
 const HEX_PATTERN = /^[0-9a-f]+$/i;
 
+export function normalizeHex(value: string): string {
+  const trimmed = value.trim().toLowerCase();
+  if (trimmed.length === 0 || trimmed.length % 2 !== 0 || !HEX_PATTERN.test(trimmed)) {
+    throw new Error('expected an even-length hexadecimal string');
+  }
+  return trimmed;
+}
+
