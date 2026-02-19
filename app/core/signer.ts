@@ -44,3 +44,5 @@ export interface VerificationReport {
 }
 
 const MAX_MONEY = 21_000_000 * 100_000_000;
+const HEX_PATTERN = /^[0-9a-f]+$/i;
+
