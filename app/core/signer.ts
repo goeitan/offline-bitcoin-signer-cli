@@ -73,3 +73,10 @@ export function validateTransaction(tx: Transaction): string[] {
     if (!/^[0-9a-f]{64}$/i.test(input.txid)) {
       reasons.push(`input ${index} txid must be 64 hex characters`);
     }
+    if (!Number.isInteger(input.vout) || input.vout < 0) {
+      reasons.push(`input ${index} vout must be a non-negative integer`);
+    }
+    if (!Number.isInteger(input.value) || input.value <= 0 || input.value > MAX_MONEY) {
+      reasons.push(`input ${index} value is out of range`);
+    } else {
+      inputTotal += input.value;
