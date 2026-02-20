@@ -80,3 +80,9 @@ export function validateTransaction(tx: Transaction): string[] {
       reasons.push(`input ${index} value is out of range`);
     } else {
       inputTotal += input.value;
+    }
+    if (input.address.trim().length === 0) {
+      reasons.push(`input ${index} address is required`);
+    }
+    if (input.sequence !== undefined && (!Number.isInteger(input.sequence) || input.sequence < 0 || input.sequence > 0xffffffff)) {
+      reasons.push(`input ${index} sequence is out of range`);
