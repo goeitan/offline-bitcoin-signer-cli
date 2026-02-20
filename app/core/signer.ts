@@ -67,3 +67,9 @@ export function validateTransaction(tx: Transaction): string[] {
   }
   if (tx.outputs.length === 0) {
     reasons.push('transaction needs at least one output');
+  }
+  let inputTotal = 0;
+  for (const [index, input] of tx.inputs.entries()) {
+    if (!/^[0-9a-f]{64}$/i.test(input.txid)) {
+      reasons.push(`input ${index} txid must be 64 hex characters`);
+    }
