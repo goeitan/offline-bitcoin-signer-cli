@@ -92,3 +92,16 @@ export function validateTransaction(tx: Transaction): string[] {
   for (const [index, output] of tx.outputs.entries()) {
     if (!Number.isInteger(output.value) || output.value <= 0 || output.value > MAX_MONEY) {
       reasons.push(`output ${index} value is out of range`);
+    } else {
+      outputTotal += output.value;
+    }
+    if (output.address.trim().length === 0) {
+      reasons.push(`output ${index} address is required`);
+    }
+  }
+  if (inputTotal > 0 && outputTotal > 0 && outputTotal > inputTotal) {
+    reasons.push('output total exceeds input total');
+  }
+  return reasons;
+}
+
