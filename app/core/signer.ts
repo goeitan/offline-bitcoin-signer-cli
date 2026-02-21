@@ -110,3 +110,8 @@ export function transactionDigest(tx: Transaction): string {
     version: tx.version,
     locktime: tx.locktime,
     inputs: tx.inputs.map((input) => ({
+      txid: input.txid.toLowerCase(),
+      vout: input.vout,
+      value: input.value,
+      address: input.address,
+      scriptType: input.scriptType,
