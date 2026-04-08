@@ -115,3 +115,14 @@ export function transactionDigest(tx: Transaction): string {
       value: input.value,
       address: input.address,
       scriptType: input.scriptType,
+      sequence: input.sequence ?? 0xffffffff,
+    })),
+    outputs: tx.outputs.map((output) => ({
+      address: output.address,
+      value: output.value,
+      scriptType: output.scriptType,
+    })),
+  });
+  return createHash('sha256').update(canonical).digest('hex');
+}
+
