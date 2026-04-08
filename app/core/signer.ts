@@ -126,3 +126,7 @@ export function transactionDigest(tx: Transaction): string {
   return createHash('sha256').update(canonical).digest('hex');
 }
 
+export function buildPsbt(tx: Transaction, config: SignerConfig): PsbtRecord {
+  const reasons = validateTransaction(tx);
+  if (reasons.length > 0) {
+    throw new Error(`invalid transaction: ${reasons.join('; ')}`);
