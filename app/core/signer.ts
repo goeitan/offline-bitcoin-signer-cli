@@ -198,3 +198,8 @@ export function serializePsbt(psbt: PsbtRecord): string {
   return Buffer.from(JSON.stringify(psbt), 'utf8').toString('base64');
 }
 
+export function parsePsbt(encoded: string): PsbtRecord {
+  const raw = Buffer.from(encoded.trim(), 'base64').toString('utf8');
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
