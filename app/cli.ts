@@ -8,3 +8,13 @@ import {
   parsePositiveNumber,
 } from './config.ts';
 import type { SignerConfig } from './config.ts';
+import {
+  buildPsbt,
+  parsePsbt,
+  renderQr,
+  serializePsbt,
+  signPsbt,
+  verifyPsbt,
+} from './core/signer.ts';
+import type { PsbtRecord, Transaction } from './core/signer.ts';
+
