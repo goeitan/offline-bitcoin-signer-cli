@@ -172,3 +172,10 @@ export function verifyPsbt(psbt: PsbtRecord): VerificationReport {
   if (digest !== psbt.digest) {
     reasons.push('psbt digest mismatch');
   }
+  if (psbt.signed && psbt.signatures.length === 0) {
+    reasons.push('signed psbt has no signatures');
+  }
+  for (const signature of psbt.signatures) {
+    if (!/^[0-9a-f]{64}$/i.test(signature)) {
+      reasons.push('signature must be 64 hex characters');
+      break;
