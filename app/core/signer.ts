@@ -194,3 +194,7 @@ export function verifyPsbt(psbt: PsbtRecord): VerificationReport {
   };
 }
 
+export function serializePsbt(psbt: PsbtRecord): string {
+  return Buffer.from(JSON.stringify(psbt), 'utf8').toString('base64');
+}
+
