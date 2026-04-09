@@ -213,3 +213,9 @@ export function parsePsbt(encoded: string): PsbtRecord {
   if (candidate.format !== 'psbt' || typeof candidate.digest !== 'string' || !candidate.transaction) {
     throw new Error('psbt payload is missing required fields');
   }
+  if (!Array.isArray(candidate.signatures)) {
+    throw new Error('psbt signatures must be an array');
+  }
+  return candidate as PsbtRecord;
+}
+
