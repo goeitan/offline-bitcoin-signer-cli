@@ -219,3 +219,7 @@ export function parsePsbt(encoded: string): PsbtRecord {
   return candidate as PsbtRecord;
 }
 
+export function renderQr(payload: string, width: number): string {
+  const size = Math.max(21, width | 1);
+  const digest = createHash('sha256').update(payload).digest();
+  const rows: string[] = [];
