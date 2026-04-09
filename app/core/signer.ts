@@ -179,3 +179,7 @@ export function verifyPsbt(psbt: PsbtRecord): VerificationReport {
     if (!/^[0-9a-f]{64}$/i.test(signature)) {
       reasons.push('signature must be 64 hex characters');
       break;
+    }
+  }
+  const inputTotal = psbt.transaction.inputs.reduce((sum, input) => sum + input.value, 0);
+  const outputTotal = psbt.transaction.outputs.reduce((sum, output) => sum + output.value, 0);
