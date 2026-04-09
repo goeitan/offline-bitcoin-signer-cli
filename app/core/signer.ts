@@ -223,3 +223,7 @@ export function renderQr(payload: string, width: number): string {
   const size = Math.max(21, width | 1);
   const digest = createHash('sha256').update(payload).digest();
   const rows: string[] = [];
+  for (let y = 0; y < size; y += 1) {
+    let row = '';
+    for (let x = 0; x < size; x += 1) {
+      const edge = x === 0 || y === 0 || x === size - 1 || y === size - 1;
