@@ -203,3 +203,8 @@ export function parsePsbt(encoded: string): PsbtRecord {
   let parsed: unknown;
   try {
     parsed = JSON.parse(raw);
+  } catch {
+    throw new Error('psbt payload is not valid JSON');
+  }
+  if (typeof parsed !== 'object' || parsed === null) {
+    throw new Error('psbt payload must be an object');
