@@ -135,3 +135,13 @@ export function buildPsbt(tx: Transaction, config: SignerConfig): PsbtRecord {
     throw new Error('multisig transactions require at least two inputs');
   }
   const digest = transactionDigest(tx);
+  return {
+    format: 'psbt',
+    version: 0,
+    transaction: tx,
+    signatures: [],
+    signed: false,
+    digest,
+  };
+}
+
