@@ -150,3 +150,9 @@ export function signPsbt(psbt: PsbtRecord, signerLabel: string): PsbtRecord {
     throw new Error('signer label is required');
   }
   const digest = transactionDigest(psbt.transaction);
+  if (digest !== psbt.digest) {
+    throw new Error('psbt digest mismatch');
+  }
+  const signature = createHash('sha256')
+    .update(`${digest}:${signerLabel.trim()}`)
+    .digest('hex');
