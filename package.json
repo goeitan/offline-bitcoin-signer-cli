@@ -1,0 +1,14 @@
+{
+  "name": "offlinebitcoin",
+  "version": "1.0.0",
+  "description": "Offline Bitcoin transaction signer CLI for PSBT and raw transaction workflows",
+  "type": "module",
+  "bin": {
+    "offline-bitcoin": "./app/cli.ts"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test",
+    "check": "node --experimental-strip-types --check app/cli.ts"
+  },
+  "license": "MIT"
+}
