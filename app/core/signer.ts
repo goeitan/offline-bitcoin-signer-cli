@@ -1,0 +1,9 @@
+import { createHash } from 'node:crypto';
+
+import type { AddressType, SignerConfig } from '../config.ts';
+
+export interface TxInput {
+  txid: string;
+  vout: number;
+  value: number;
+  address: string;
