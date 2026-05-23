@@ -26,3 +26,8 @@ interface CliOptions {
   config: SignerConfig;
 }
 
+function parseArgs(argv: string[]): CliOptions {
+  const config: SignerConfig = { ...DEFAULT_CONFIG };
+  let command = '';
+  let input: string | undefined;
+  let output: string | undefined;
