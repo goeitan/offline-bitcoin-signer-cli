@@ -18,3 +18,11 @@ import {
 } from './core/signer.ts';
 import type { PsbtRecord, Transaction } from './core/signer.ts';
 
+interface CliOptions {
+  command: string;
+  input?: string;
+  output?: string;
+  signer?: string;
+  config: SignerConfig;
+}
+
