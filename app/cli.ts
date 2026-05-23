@@ -37,3 +37,13 @@ function parseArgs(argv: string[]): CliOptions {
     if (!arg.startsWith('--')) {
       if (command.length === 0) {
         command = arg;
+      }
+      continue;
+    }
+    const next = argv[index + 1];
+    if (next === undefined) {
+      throw new Error(`missing value for ${arg}`);
+    }
+    index += 1;
+    if (arg === '--input') {
+      input = next;
