@@ -47,3 +47,9 @@ function parseArgs(argv: string[]): CliOptions {
     index += 1;
     if (arg === '--input') {
       input = next;
+    } else if (arg === '--output') {
+      output = next;
+    } else if (arg === '--signer') {
+      signer = next;
+    } else if (arg === '--address-type') {
+      config.addressType = parseAddressType(next);
