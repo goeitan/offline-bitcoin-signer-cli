@@ -31,3 +31,9 @@ function parseArgs(argv: string[]): CliOptions {
   let command = '';
   let input: string | undefined;
   let output: string | undefined;
+  let signer: string | undefined;
+  for (let index = 0; index < argv.length; index += 1) {
+    const arg = argv[index];
+    if (!arg.startsWith('--')) {
+      if (command.length === 0) {
+        command = arg;
