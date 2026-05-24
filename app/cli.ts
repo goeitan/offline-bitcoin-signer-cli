@@ -74,3 +74,7 @@ function loadTransaction(path: string): Transaction {
   return parsed;
 }
 
+function loadPsbt(path: string): PsbtRecord {
+  return parsePsbt(readFileSync(path, 'utf8'));
+}
+
