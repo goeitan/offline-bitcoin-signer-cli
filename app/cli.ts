@@ -62,3 +62,10 @@ function parseArgs(argv: string[]): CliOptions {
     } else {
       throw new Error(`unknown option: ${arg}`);
     }
+  }
+  if (command.length === 0) {
+    throw new Error('command is required: build, sign, verify, or qr');
+  }
+  return { command, input, output, signer, config };
+}
+
