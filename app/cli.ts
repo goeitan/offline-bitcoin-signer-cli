@@ -57,3 +57,8 @@ function parseArgs(argv: string[]): CliOptions {
       config.network = parseNetwork(next);
     } else if (arg === '--fee-rate') {
       config.feeRate = parsePositiveNumber(next, 'fee rate');
+    } else if (arg === '--qr-width') {
+      config.qrWidth = Math.trunc(parsePositiveNumber(next, 'qr width'));
+    } else {
+      throw new Error(`unknown option: ${arg}`);
+    }
