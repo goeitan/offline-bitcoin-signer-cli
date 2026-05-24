@@ -53,3 +53,7 @@ function parseArgs(argv: string[]): CliOptions {
       signer = next;
     } else if (arg === '--address-type') {
       config.addressType = parseAddressType(next);
+    } else if (arg === '--network') {
+      config.network = parseNetwork(next);
+    } else if (arg === '--fee-rate') {
+      config.feeRate = parsePositiveNumber(next, 'fee rate');
