@@ -86,3 +86,13 @@ function emit(value: string, output?: string): void {
   }
 }
 
+function run(argv: string[]): number {
+  const options = parseArgs(argv);
+  if (options.command === 'build') {
+    if (!options.input) {
+      throw new Error('build requires --input');
+    }
+    const psbt = buildPsbt(loadTransaction(options.input), options.config);
+    emit(serializePsbt(psbt), options.output);
+    return 0;
+  }
