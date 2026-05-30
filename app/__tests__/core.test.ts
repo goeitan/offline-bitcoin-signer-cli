@@ -7,3 +7,12 @@ import {
   parsePsbt,
   renderQr,
   serializePsbt,
+  signPsbt,
+  verifyPsbt,
+} from '../core/signer.ts';
+import type { Transaction } from '../core/signer.ts';
+
+function sampleTransaction(): Transaction {
+  return {
+    version: 2,
+    locktime: 0,
