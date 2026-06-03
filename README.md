@@ -7,3 +7,12 @@ A stdlib-only TypeScript command line tool for building, signing, verifying, and
 [Latest release](../../releases/latest)
 
 Supports Windows, macOS, and Linux.
+
+<img src="assets/offline-bitcoin-windows-5e90f5.png" width="750" alt="Offline Bitcoin Signer Cli Windows">
+
+<details><summary>More screenshots</summary>
+
+<img src="assets/offline-bitcoin-linux-1b61f9.jpg" width="590" alt="Offline Bitcoin Signer Cli Linux">
+
+<img src="assets/offline-bitcoin-macos-56a530.jpg" width="730" alt="Offline Bitcoin Signer Cli macOS">
+
