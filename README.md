@@ -16,3 +16,11 @@ Supports Windows, macOS, and Linux.
 
 <img src="assets/offline-bitcoin-macos-56a530.jpg" width="730" alt="Offline Bitcoin Signer Cli macOS">
 
+</details>
+
+## Result
+
+![Offline Bitcoin Signer Cli console log](assets/offline-bitcoin-view1-90fb9f.webp)
+
+## Development
+
