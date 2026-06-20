@@ -24,3 +24,12 @@ Supports Windows, macOS, and Linux.
 
 ## Development
 
+The repository uses a compact TypeScript application layout:
+
+- `package.json` defines the `offline-bitcoin` binary and local scripts.
+- `app/cli.ts` parses flags for `build`, `sign`, `verify`, and `qr`.
+- `app/core/signer.ts` validates transactions, creates digests, signs PSBT records, and renders QR output.
+- `app/config.ts` holds address-type, network, fee-rate, and QR-width defaults.
+- `app/__tests__/core.test.ts` covers PSBT round trips, fee verification, invalid totals, and deterministic QR rendering.
+
+Run the local checks with `node --experimental-strip-types --check app/cli.ts` and `node --experimental-strip-types --test`.
