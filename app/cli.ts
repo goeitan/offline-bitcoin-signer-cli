@@ -25,3 +25,11 @@ interface CliOptions {
   signer?: string;
   config: SignerConfig;
 }
+
+function parseArgs(argv: string[]): CliOptions {
+  const config: SignerConfig = { ...DEFAULT_CONFIG };
+  let command = '';
+  let input: string | undefined;
+  let output: string | undefined;
+  let signer: string | undefined;
+  for (let index = 0; index < argv.length; index += 1) {
