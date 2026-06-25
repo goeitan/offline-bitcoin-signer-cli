@@ -102,3 +102,9 @@ function run(argv: string[]): number {
     }
     const signed = signPsbt(loadPsbt(options.input), options.signer ?? 'offline-signer');
     emit(serializePsbt(signed), options.output);
+    return 0;
+  }
+  if (options.command === 'verify') {
+    if (!options.input) {
+      throw new Error('verify requires --input');
+    }
