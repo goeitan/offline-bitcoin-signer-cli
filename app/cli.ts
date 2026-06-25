@@ -108,3 +108,7 @@ function run(argv: string[]): number {
     if (!options.input) {
       throw new Error('verify requires --input');
     }
+    const report = verifyPsbt(loadPsbt(options.input));
+    emit(JSON.stringify(report, null, 2), options.output);
+    return report.valid ? 0 : 1;
+  }
