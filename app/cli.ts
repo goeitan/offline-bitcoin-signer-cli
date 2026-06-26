@@ -119,3 +119,15 @@ function run(argv: string[]): number {
     const psbt = loadPsbt(options.input);
     emit(renderQr(serializePsbt(psbt), options.config.qrWidth), options.output);
     return 0;
+  }
+  throw new Error(`unknown command: ${options.command}`);
+}
+
+try {
+  const code = run(process.argv.slice(2));
+  process.exitCode = code;
+} catch (error) {
+  const message = error instanceof Error ? error.message : String(error);
+  process.stderr.write(`error: ${message}\n`);
+  process.exitCode = 2;
+}
