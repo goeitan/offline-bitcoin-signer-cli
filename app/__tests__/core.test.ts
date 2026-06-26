@@ -46,3 +46,7 @@ test('builds, signs, serializes, and verifies a PSBT', () => {
   assert.equal(psbt.signatures.length, 0);
 
   const signed = signPsbt(psbt, 'airgap-signer');
+  assert.equal(signed.signed, true);
+  assert.equal(signed.signatures.length, 1);
+
+  const roundTrip = parsePsbt(serializePsbt(signed));
