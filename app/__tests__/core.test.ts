@@ -50,3 +50,11 @@ test('builds, signs, serializes, and verifies a PSBT', () => {
   assert.equal(signed.signatures.length, 1);
 
   const roundTrip = parsePsbt(serializePsbt(signed));
+  const report = verifyPsbt(roundTrip);
+  assert.equal(report.valid, true);
+  assert.equal(report.signed, true);
+  assert.equal(report.fee, 10_000);
+  assert.equal(report.inputCount, 1);
+  assert.equal(report.outputCount, 2);
+});
+
