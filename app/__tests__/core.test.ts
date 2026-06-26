@@ -40,3 +40,9 @@ function sampleTransaction(): Transaction {
   };
 }
 
+test('builds, signs, serializes, and verifies a PSBT', () => {
+  const psbt = buildPsbt(sampleTransaction(), DEFAULT_CONFIG);
+  assert.equal(psbt.signed, false);
+  assert.equal(psbt.signatures.length, 0);
+
+  const signed = signPsbt(psbt, 'airgap-signer');
