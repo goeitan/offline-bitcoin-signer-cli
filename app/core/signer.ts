@@ -7,3 +7,11 @@ export interface TxInput {
   vout: number;
   value: number;
   address: string;
+  scriptType: AddressType;
+  sequence?: number;
+}
+
+export interface TxOutput {
+  address: string;
+  value: number;
+  scriptType: AddressType;
