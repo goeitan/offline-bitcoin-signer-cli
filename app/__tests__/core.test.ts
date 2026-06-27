@@ -64,3 +64,9 @@ test('rejects invalid transaction totals and renders deterministic QR output', (
   assert.throws(() => buildPsbt(tx, DEFAULT_CONFIG), /output total exceeds input total/);
 
   const psbt = buildPsbt(sampleTransaction(), DEFAULT_CONFIG);
+  const payload = serializePsbt(psbt);
+  const first = renderQr(payload, 21);
+  const second = renderQr(payload, 21);
+  assert.equal(first, second);
+  assert.equal(first.split('\n').length, 21);
+});
