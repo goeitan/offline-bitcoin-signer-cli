@@ -7,3 +7,12 @@ export interface SignerConfig {
   qrWidth: number;
 }
 
+export const DEFAULT_CONFIG: SignerConfig = {
+  addressType: 'bech32',
+  feeRate: 2,
+  network: 'mainnet',
+  qrWidth: 33,
+};
+
+export function parseAddressType(value: string): AddressType {
+  if (value === 'bech32' || value === 'legacy' || value === 'multisig') {
