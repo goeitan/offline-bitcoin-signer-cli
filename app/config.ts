@@ -16,3 +16,13 @@ export const DEFAULT_CONFIG: SignerConfig = {
 
 export function parseAddressType(value: string): AddressType {
   if (value === 'bech32' || value === 'legacy' || value === 'multisig') {
+    return value;
+  }
+  throw new Error(`unsupported address type: ${value}`);
+}
+
+export function parseNetwork(value: string): 'mainnet' | 'testnet' {
+  if (value === 'mainnet' || value === 'testnet') {
+    return value;
+  }
+  throw new Error(`unsupported network: ${value}`);
