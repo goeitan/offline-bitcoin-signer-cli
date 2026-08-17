@@ -24,3 +24,12 @@ export interface Transaction {
   outputs: TxOutput[];
 }
 
+export interface PsbtRecord {
+  format: 'psbt';
+  version: number;
+  transaction: Transaction;
+  signatures: string[];
+  signed: boolean;
+  digest: string;
+}
+
