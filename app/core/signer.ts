@@ -33,3 +33,12 @@ export interface PsbtRecord {
   digest: string;
 }
 
+export interface VerificationReport {
+  valid: boolean;
+  signed: boolean;
+  inputCount: number;
+  outputCount: number;
+  fee: number;
+  digest: string;
+  reasons: string[];
+}
