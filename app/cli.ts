@@ -42,3 +42,12 @@ function parseArgs(argv: string[]): CliOptions {
     }
     const next = argv[index + 1];
     if (next === undefined) {
+      throw new Error(`missing value for ${arg}`);
+    }
+    index += 1;
+    if (arg === '--input') {
+      input = next;
+    } else if (arg === '--output') {
+      output = next;
+    } else if (arg === '--signer') {
+      signer = next;
