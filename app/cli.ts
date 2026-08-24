@@ -51,3 +51,12 @@ function parseArgs(argv: string[]): CliOptions {
       output = next;
     } else if (arg === '--signer') {
       signer = next;
+    } else if (arg === '--address-type') {
+      config.addressType = parseAddressType(next);
+    } else if (arg === '--network') {
+      config.network = parseNetwork(next);
+    } else if (arg === '--fee-rate') {
+      config.feeRate = parsePositiveNumber(next, 'fee rate');
+    } else if (arg === '--qr-width') {
+      config.qrWidth = Math.trunc(parsePositiveNumber(next, 'qr width'));
+    } else {
