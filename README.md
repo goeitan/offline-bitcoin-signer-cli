@@ -6,3 +6,5 @@ An offline bitcoin signer written in TypeScript that builds, signs, and verifies
 
 [Latest release](../../releases/latest)
 
+Tagged offline archives for Windows, macOS, and Linux.
+
