@@ -8,3 +8,7 @@ An offline bitcoin signer written in TypeScript that builds, signs, and verifies
 
 Tagged offline archives for Windows, macOS, and Linux.
 
+## Pipeline Overview
+
+The pipeline is file-in, file-out. `app/cli.ts` parses a subcommand plus `--input`, `--output`, `--signer`, and network or address-type overrides, then hands the work to `app/core/signer.ts`. Transactions are encoded as PSBT records: a JSON envelope holding the unsigned transaction, per-input and per-output metadata, and a map of partial signatures keyed by signer identifier. `buildPsbt` assembles that record from a raw transaction description, `serializePsbt` writes a canonical byte form, and `parsePsbt` validates the envelope before any key material is touched.
+
