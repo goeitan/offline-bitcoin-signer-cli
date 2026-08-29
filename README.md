@@ -18,3 +18,10 @@ Signing derives keys from the configured signer material, computes sighashes ove
 
 The CLI exposes four subcommands that map directly onto the pipeline stages: build, sign, verify, and render. Each accepts `--input` and `--output` for file paths, `--signer` to select the signing material, and configuration flags for network and address type.
 
+```sh
+node --experimental-strip-types app/cli.ts build --input tx.json --output unsigned.psbt
+node --experimental-strip-types app/cli.ts sign --input unsigned.psbt --signer key.json --output signed.psbt
+node --experimental-strip-types app/cli.ts verify --input signed.psbt
+node --experimental-strip-types app/cli.ts render --input signed.psbt
+```
+
