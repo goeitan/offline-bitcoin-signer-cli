@@ -14,3 +14,7 @@ The pipeline is file-in, file-out. `app/cli.ts` parses a subcommand plus `--inpu
 
 Signing derives keys from the configured signer material, computes sighashes over the serialized transaction, and attaches signatures only for inputs the signer owns. `verifyPsbt` re-derives each sighash and checks the attached signature against the matching public key, so a tampered record fails before broadcast. `renderQr` emits a terminal QR block for the signed payload, letting a watch-only device scan it back. Configuration defaults live in `app/config.ts`; `parseNetwork`, `parseAddressType`, and `parsePositiveNumber` reject malformed values early. No network calls, telemetry, or remote key lookups exist anywhere in the flow.
 
+## Command-Line Usage
+
+The CLI exposes four subcommands that map directly onto the pipeline stages: build, sign, verify, and render. Each accepts `--input` and `--output` for file paths, `--signer` to select the signing material, and configuration flags for network and address type.
+
