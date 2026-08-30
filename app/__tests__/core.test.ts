@@ -25,3 +25,12 @@ function sampleTransaction(): Transaction {
         scriptType: 'bech32',
       },
     ],
+    outputs: [
+      {
+        address: 'offline-change-1',
+        value: 40_000,
+        scriptType: 'bech32',
+      },
+      {
+        address: 'offline-recipient-1',
+        value: 100_000,
