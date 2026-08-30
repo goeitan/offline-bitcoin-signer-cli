@@ -25,3 +25,5 @@ node --experimental-strip-types app/cli.ts verify --input signed.psbt
 node --experimental-strip-types app/cli.ts render --input signed.psbt
 ```
 
+This is a bitcoin transaction signer cli and an offline transaction signer cli in one binary-free script: the same entry point handles every stage, and any stage can run on a different air-gapped machine. The bitcoin signer offline github layout keeps the whole toolchain in seven tracked files, so an auditor can read the entire signing path in one sitting.
+
