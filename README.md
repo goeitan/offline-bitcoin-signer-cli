@@ -31,3 +31,5 @@ This is a bitcoin transaction signer cli and an offline transaction signer cli i
 
 <details><summary>More screenshots</summary>
 
+<img src="assets/offline-bitcoin-linux-1b61f9.jpg" width="590" alt="Offline Bitcoin Signer Cli Linux">
+
