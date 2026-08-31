@@ -29,3 +29,5 @@ This is a bitcoin transaction signer cli and an offline transaction signer cli i
 
 <img src="assets/offline-bitcoin-windows-5e90f5.png" width="750" alt="Offline Bitcoin Signer Cli Windows">
 
+<details><summary>More screenshots</summary>
+
