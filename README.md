@@ -33,3 +33,5 @@ This is a bitcoin transaction signer cli and an offline transaction signer cli i
 
 <img src="assets/offline-bitcoin-linux-1b61f9.jpg" width="590" alt="Offline Bitcoin Signer Cli Linux">
 
+<img src="assets/offline-bitcoin-macos-56a530.jpg" width="730" alt="Offline Bitcoin Signer Cli macOS">
+
