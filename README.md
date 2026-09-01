@@ -37,3 +37,7 @@ This is a bitcoin transaction signer cli and an offline transaction signer cli i
 
 </details>
 
+## Development
+
+Stack: ts (ts_app_core).
+
