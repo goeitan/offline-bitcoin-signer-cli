@@ -34,3 +34,12 @@ function sampleTransaction(): Transaction {
       {
         address: 'offline-recipient-1',
         value: 100_000,
+        scriptType: 'legacy',
+      },
+    ],
+  };
+}
+
+test('builds, signs, serializes, and verifies a PSBT', () => {
+  const psbt = buildPsbt(sampleTransaction(), DEFAULT_CONFIG);
+  assert.equal(psbt.signed, false);
