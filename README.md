@@ -41,3 +41,5 @@ This is a bitcoin transaction signer cli and an offline transaction signer cli i
 
 Stack: ts (ts_app_core).
 
+Project structure:
+
