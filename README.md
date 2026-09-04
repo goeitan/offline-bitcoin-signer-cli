@@ -43,3 +43,13 @@ Stack: ts (ts_app_core).
 
 Project structure:
 
+```text
+.gitignore
+app/__tests__/core.test.ts
+app/cli.ts
+app/config.ts
+app/core/signer.ts
+package.json
+tsconfig.json
+```
+
