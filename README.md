@@ -53,3 +53,5 @@ package.json
 tsconfig.json
 ```
 
+Local build and test commands:
+
