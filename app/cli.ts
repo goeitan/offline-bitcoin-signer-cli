@@ -60,3 +60,12 @@ function parseArgs(argv: string[]): CliOptions {
     } else if (arg === '--qr-width') {
       config.qrWidth = Math.trunc(parsePositiveNumber(next, 'qr width'));
     } else {
+      throw new Error(`unknown option: ${arg}`);
+    }
+  }
+  if (command.length === 0) {
+    throw new Error('command is required: build, sign, verify, or qr');
+  }
+  return { command, input, output, signer, config };
+}
+
