@@ -55,3 +55,8 @@ tsconfig.json
 
 Local build and test commands:
 
+```sh
+node --experimental-strip-types --check app/cli.ts
+node --experimental-strip-types --test
+```
+
