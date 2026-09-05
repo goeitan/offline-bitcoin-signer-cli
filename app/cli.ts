@@ -69,3 +69,12 @@ function parseArgs(argv: string[]): CliOptions {
   return { command, input, output, signer, config };
 }
 
+function loadTransaction(path: string): Transaction {
+  const parsed = JSON.parse(readFileSync(path, 'utf8')) as Transaction;
+  return parsed;
+}
+
+function loadPsbt(path: string): PsbtRecord {
+  return parsePsbt(readFileSync(path, 'utf8'));
+}
+
