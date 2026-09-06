@@ -60,3 +60,5 @@ node --experimental-strip-types --check app/cli.ts
 node --experimental-strip-types --test
 ```
 
+The test suite in `app/__tests__/core.test.ts` covers PSBT round-trips, signature verification, and configuration parsing. Released under the MIT license; see `LICENSE` for terms.
+
