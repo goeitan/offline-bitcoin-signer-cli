@@ -77,3 +77,5 @@ signatures    2/2 verified
 result        valid offline signature set
 ```
 
+![Offline Bitcoin Signer Cli console log](assets/offline-bitcoin-view1-90fb9f.webp)
+
