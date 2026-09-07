@@ -66,3 +66,14 @@ The test suite in `app/__tests__/core.test.ts` covers PSBT round-trips, signatur
 
 Verification prints a per-input status table and a final digest line, so you can diff two runs on different machines.
 
+```text
+$ node --experimental-strip-types app/cli.ts verify --input signed.psbt
+network       testnet
+inputs        2
+txid          4f9c2a1be7d0c3a5b8e61234f0a9c7d5e1b2a3c4d5e6f7a8b9c0d1e2f3a4b5c6
+input[0]      ok  sighash all
+input[1]      ok  sighash all
+signatures    2/2 verified
+result        valid offline signature set
+```
+
