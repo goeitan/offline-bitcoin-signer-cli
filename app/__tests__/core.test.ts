@@ -43,3 +43,12 @@ function sampleTransaction(): Transaction {
 test('builds, signs, serializes, and verifies a PSBT', () => {
   const psbt = buildPsbt(sampleTransaction(), DEFAULT_CONFIG);
   assert.equal(psbt.signed, false);
+  assert.equal(psbt.signatures.length, 0);
+
+  const signed = signPsbt(psbt, 'airgap-signer');
+  assert.equal(signed.signed, true);
+  assert.equal(signed.signatures.length, 1);
+
+  const roundTrip = parsePsbt(serializePsbt(signed));
+  const report = verifyPsbt(roundTrip);
+  assert.equal(report.valid, true);
