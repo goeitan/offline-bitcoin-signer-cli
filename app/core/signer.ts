@@ -50,3 +50,12 @@ export function normalizeHex(value: string): string {
   const trimmed = value.trim().toLowerCase();
   if (trimmed.length === 0 || trimmed.length % 2 !== 0 || !HEX_PATTERN.test(trimmed)) {
     throw new Error('expected an even-length hexadecimal string');
+  }
+  return trimmed;
+}
+
+export function validateTransaction(tx: Transaction): string[] {
+  const reasons: string[] = [];
+  if (!Number.isInteger(tx.version) || tx.version < 1) {
+    reasons.push('version must be a positive integer');
+  }
