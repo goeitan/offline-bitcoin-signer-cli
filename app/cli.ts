@@ -78,3 +78,12 @@ function loadPsbt(path: string): PsbtRecord {
   return parsePsbt(readFileSync(path, 'utf8'));
 }
 
+function emit(value: string, output?: string): void {
+  if (output) {
+    writeFileSync(output, `${value}\n`, 'utf8');
+  } else {
+    process.stdout.write(`${value}\n`);
+  }
+}
+
+function run(argv: string[]): number {
