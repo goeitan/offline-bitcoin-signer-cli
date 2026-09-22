@@ -61,3 +61,12 @@ test('builds, signs, serializes, and verifies a PSBT', () => {
 test('rejects invalid transaction totals and renders deterministic QR output', () => {
   const tx = sampleTransaction();
   tx.outputs[0].value = 200_000;
+  assert.throws(() => buildPsbt(tx, DEFAULT_CONFIG), /output total exceeds input total/);
+
+  const psbt = buildPsbt(sampleTransaction(), DEFAULT_CONFIG);
+  const payload = serializePsbt(psbt);
+  const first = renderQr(payload, 21);
+  const second = renderQr(payload, 21);
+  assert.equal(first, second);
+  assert.equal(first.split('\n').length, 21);
+});
