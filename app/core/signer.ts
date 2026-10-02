@@ -68,3 +68,12 @@ export function validateTransaction(tx: Transaction): string[] {
   if (tx.outputs.length === 0) {
     reasons.push('transaction needs at least one output');
   }
+  let inputTotal = 0;
+  for (const [index, input] of tx.inputs.entries()) {
+    if (!/^[0-9a-f]{64}$/i.test(input.txid)) {
+      reasons.push(`input ${index} txid must be 64 hex characters`);
+    }
+    if (!Number.isInteger(input.vout) || input.vout < 0) {
+      reasons.push(`input ${index} vout must be a non-negative integer`);
+    }
+    if (!Number.isInteger(input.value) || input.value <= 0 || input.value > MAX_MONEY) {
