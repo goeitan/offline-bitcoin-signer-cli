@@ -77,3 +77,11 @@ export function validateTransaction(tx: Transaction): string[] {
       reasons.push(`input ${index} vout must be a non-negative integer`);
     }
     if (!Number.isInteger(input.value) || input.value <= 0 || input.value > MAX_MONEY) {
+      reasons.push(`input ${index} value is out of range`);
+    } else {
+      inputTotal += input.value;
+    }
+    if (input.address.trim().length === 0) {
+      reasons.push(`input ${index} address is required`);
+    }
+    if (input.sequence !== undefined && (!Number.isInteger(input.sequence) || input.sequence < 0 || input.sequence > 0xffffffff)) {
