@@ -113,3 +113,12 @@ function run(argv: string[]): number {
     return report.valid ? 0 : 1;
   }
   if (options.command === 'qr') {
+    if (!options.input) {
+      throw new Error('qr requires --input');
+    }
+    const psbt = loadPsbt(options.input);
+    emit(renderQr(serializePsbt(psbt), options.config.qrWidth), options.output);
+    return 0;
+  }
+  throw new Error(`unknown command: ${options.command}`);
+}
