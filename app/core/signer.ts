@@ -85,3 +85,12 @@ export function validateTransaction(tx: Transaction): string[] {
       reasons.push(`input ${index} address is required`);
     }
     if (input.sequence !== undefined && (!Number.isInteger(input.sequence) || input.sequence < 0 || input.sequence > 0xffffffff)) {
+      reasons.push(`input ${index} sequence is out of range`);
+    }
+  }
+  let outputTotal = 0;
+  for (const [index, output] of tx.outputs.entries()) {
+    if (!Number.isInteger(output.value) || output.value <= 0 || output.value > MAX_MONEY) {
+      reasons.push(`output ${index} value is out of range`);
+    } else {
+      outputTotal += output.value;
