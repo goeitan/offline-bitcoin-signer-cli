@@ -103,3 +103,12 @@ export function validateTransaction(tx: Transaction): string[] {
     reasons.push('output total exceeds input total');
   }
   return reasons;
+}
+
+export function transactionDigest(tx: Transaction): string {
+  const canonical = JSON.stringify({
+    version: tx.version,
+    locktime: tx.locktime,
+    inputs: tx.inputs.map((input) => ({
+      txid: input.txid.toLowerCase(),
+      vout: input.vout,
