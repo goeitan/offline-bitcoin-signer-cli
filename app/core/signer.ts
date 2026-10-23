@@ -112,3 +112,11 @@ export function transactionDigest(tx: Transaction): string {
     inputs: tx.inputs.map((input) => ({
       txid: input.txid.toLowerCase(),
       vout: input.vout,
+      value: input.value,
+      address: input.address,
+      scriptType: input.scriptType,
+      sequence: input.sequence ?? 0xffffffff,
+    })),
+    outputs: tx.outputs.map((output) => ({
+      address: output.address,
+      value: output.value,
