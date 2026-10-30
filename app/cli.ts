@@ -122,3 +122,12 @@ function run(argv: string[]): number {
   }
   throw new Error(`unknown command: ${options.command}`);
 }
+
+try {
+  const code = run(process.argv.slice(2));
+  process.exitCode = code;
+} catch (error) {
+  const message = error instanceof Error ? error.message : String(error);
+  process.stderr.write(`error: ${message}\n`);
+  process.exitCode = 2;
+}
