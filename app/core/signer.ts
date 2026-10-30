@@ -120,3 +120,12 @@ export function transactionDigest(tx: Transaction): string {
     outputs: tx.outputs.map((output) => ({
       address: output.address,
       value: output.value,
+      scriptType: output.scriptType,
+    })),
+  });
+  return createHash('sha256').update(canonical).digest('hex');
+}
+
+export function buildPsbt(tx: Transaction, config: SignerConfig): PsbtRecord {
+  const reasons = validateTransaction(tx);
+  if (reasons.length > 0) {
