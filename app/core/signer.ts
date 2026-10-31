@@ -129,3 +129,12 @@ export function transactionDigest(tx: Transaction): string {
 export function buildPsbt(tx: Transaction, config: SignerConfig): PsbtRecord {
   const reasons = validateTransaction(tx);
   if (reasons.length > 0) {
+    throw new Error(`invalid transaction: ${reasons.join('; ')}`);
+  }
+  if (config.addressType === 'multisig' && tx.inputs.length < 2) {
+    throw new Error('multisig transactions require at least two inputs');
+  }
+  const digest = transactionDigest(tx);
+  return {
+    format: 'psbt',
+    version: 0,
