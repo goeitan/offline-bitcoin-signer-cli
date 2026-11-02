@@ -138,3 +138,12 @@ export function buildPsbt(tx: Transaction, config: SignerConfig): PsbtRecord {
   return {
     format: 'psbt',
     version: 0,
+    transaction: tx,
+    signatures: [],
+    signed: false,
+    digest,
+  };
+}
+
+export function signPsbt(psbt: PsbtRecord, signerLabel: string): PsbtRecord {
+  if (signerLabel.trim().length === 0) {
