@@ -147,3 +147,11 @@ export function buildPsbt(tx: Transaction, config: SignerConfig): PsbtRecord {
 
 export function signPsbt(psbt: PsbtRecord, signerLabel: string): PsbtRecord {
   if (signerLabel.trim().length === 0) {
+    throw new Error('signer label is required');
+  }
+  const digest = transactionDigest(psbt.transaction);
+  if (digest !== psbt.digest) {
+    throw new Error('psbt digest mismatch');
+  }
+  const signature = createHash('sha256')
+    .update(`${digest}:${signerLabel.trim()}`)
