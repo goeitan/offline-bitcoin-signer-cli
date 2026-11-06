@@ -155,3 +155,12 @@ export function signPsbt(psbt: PsbtRecord, signerLabel: string): PsbtRecord {
   }
   const signature = createHash('sha256')
     .update(`${digest}:${signerLabel.trim()}`)
+    .digest('hex');
+  const signatures = psbt.signatures.includes(signature)
+    ? psbt.signatures
+    : [...psbt.signatures, signature];
+  return {
+    ...psbt,
+    signatures,
+    signed: true,
+  };
