@@ -164,3 +164,12 @@ export function signPsbt(psbt: PsbtRecord, signerLabel: string): PsbtRecord {
     signatures,
     signed: true,
   };
+}
+
+export function verifyPsbt(psbt: PsbtRecord): VerificationReport {
+  const reasons = validateTransaction(psbt.transaction);
+  const digest = transactionDigest(psbt.transaction);
+  if (digest !== psbt.digest) {
+    reasons.push('psbt digest mismatch');
+  }
+  if (psbt.signed && psbt.signatures.length === 0) {
