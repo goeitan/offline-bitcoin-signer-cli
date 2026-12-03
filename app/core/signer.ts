@@ -182,3 +182,11 @@ export function verifyPsbt(psbt: PsbtRecord): VerificationReport {
     }
   }
   const inputTotal = psbt.transaction.inputs.reduce((sum, input) => sum + input.value, 0);
+  const outputTotal = psbt.transaction.outputs.reduce((sum, output) => sum + output.value, 0);
+  return {
+    valid: reasons.length === 0,
+    signed: psbt.signed && psbt.signatures.length > 0,
+    inputCount: psbt.transaction.inputs.length,
+    outputCount: psbt.transaction.outputs.length,
+    fee: inputTotal - outputTotal,
+    digest,
