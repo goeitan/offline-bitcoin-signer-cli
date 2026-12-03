@@ -173,3 +173,12 @@ export function verifyPsbt(psbt: PsbtRecord): VerificationReport {
     reasons.push('psbt digest mismatch');
   }
   if (psbt.signed && psbt.signatures.length === 0) {
+    reasons.push('signed psbt has no signatures');
+  }
+  for (const signature of psbt.signatures) {
+    if (!/^[0-9a-f]{64}$/i.test(signature)) {
+      reasons.push('signature must be 64 hex characters');
+      break;
+    }
+  }
+  const inputTotal = psbt.transaction.inputs.reduce((sum, input) => sum + input.value, 0);
