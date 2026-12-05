@@ -190,3 +190,12 @@ export function verifyPsbt(psbt: PsbtRecord): VerificationReport {
     outputCount: psbt.transaction.outputs.length,
     fee: inputTotal - outputTotal,
     digest,
+    reasons,
+  };
+}
+
+export function serializePsbt(psbt: PsbtRecord): string {
+  return Buffer.from(JSON.stringify(psbt), 'utf8').toString('base64');
+}
+
+export function parsePsbt(encoded: string): PsbtRecord {
