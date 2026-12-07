@@ -199,3 +199,12 @@ export function serializePsbt(psbt: PsbtRecord): string {
 }
 
 export function parsePsbt(encoded: string): PsbtRecord {
+  const raw = Buffer.from(encoded.trim(), 'base64').toString('utf8');
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    throw new Error('psbt payload is not valid JSON');
+  }
+  if (typeof parsed !== 'object' || parsed === null) {
+    throw new Error('psbt payload must be an object');
