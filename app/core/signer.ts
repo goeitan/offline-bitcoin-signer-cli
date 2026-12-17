@@ -208,3 +208,12 @@ export function parsePsbt(encoded: string): PsbtRecord {
   }
   if (typeof parsed !== 'object' || parsed === null) {
     throw new Error('psbt payload must be an object');
+  }
+  const candidate = parsed as Partial<PsbtRecord>;
+  if (candidate.format !== 'psbt' || typeof candidate.digest !== 'string' || !candidate.transaction) {
+    throw new Error('psbt payload is missing required fields');
+  }
+  if (!Array.isArray(candidate.signatures)) {
+    throw new Error('psbt signatures must be an array');
+  }
+  return candidate as PsbtRecord;
