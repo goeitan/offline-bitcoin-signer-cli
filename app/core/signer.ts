@@ -217,3 +217,11 @@ export function parsePsbt(encoded: string): PsbtRecord {
     throw new Error('psbt signatures must be an array');
   }
   return candidate as PsbtRecord;
+}
+
+export function renderQr(payload: string, width: number): string {
+  const size = Math.max(21, width | 1);
+  const digest = createHash('sha256').update(payload).digest();
+  const rows: string[] = [];
+  for (let y = 0; y < size; y += 1) {
+    let row = '';
