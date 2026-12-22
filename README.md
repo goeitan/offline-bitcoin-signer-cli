@@ -81,3 +81,7 @@ result        valid offline signature set
 
 ## Troubleshooting & FAQ
 
+### Why does verify report a sighash mismatch?
+
+A mismatch almost always means the transaction was rebuilt after signing, changing an input amount, a script, or an output. Re-run the build stage, then sign the fresh PSBT again. Editing the JSON envelope by hand also invalidates the canonical serialization, so always regenerate rather than patch.
+
