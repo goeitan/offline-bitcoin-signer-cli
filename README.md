@@ -85,3 +85,7 @@ result        valid offline signature set
 
 A mismatch almost always means the transaction was rebuilt after signing, changing an input amount, a script, or an output. Re-run the build stage, then sign the fresh PSBT again. Editing the JSON envelope by hand also invalidates the canonical serialization, so always regenerate rather than patch.
 
+### Can I sign with more than one key file?
+
+Yes. Run the sign stage once per signer and pass the previous output as the new `--input`. Each pass appends partial signatures to the map without disturbing existing entries, and verify confirms every attached signature against its own public key.
+
