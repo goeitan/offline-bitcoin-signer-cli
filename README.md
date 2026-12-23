@@ -89,3 +89,7 @@ A mismatch almost always means the transaction was rebuilt after signing, changi
 
 Yes. Run the sign stage once per signer and pass the previous output as the new `--input`. Each pass appends partial signatures to the map without disturbing existing entries, and verify confirms every attached signature against its own public key.
 
+### Why does the CLI reject my network or address type flag?
+
+`parseNetwork` and `parseAddressType` accept only the enumerated values defined in `app/config.ts`. Unknown strings fail fast instead of silently defaulting, which prevents signing a mainnet transaction under testnet assumptions. Check the error message for the accepted set.
+
