@@ -93,3 +93,7 @@ Yes. Run the sign stage once per signer and pass the previous output as the new 
 
 `parseNetwork` and `parseAddressType` accept only the enumerated values defined in `app/config.ts`. Unknown strings fail fast instead of silently defaulting, which prevents signing a mainnet transaction under testnet assumptions. Check the error message for the accepted set.
 
+### Is any data sent over the network?
+
+The tool never opens a socket. Inputs and outputs are local file paths, and the QR renderer writes to stdout only. If you need to move a signed PSBT to a broadcasting device, copy the file or scan the rendered QR block yourself.
+
