@@ -97,3 +97,10 @@ Yes. Run the sign stage once per signer and pass the previous output as the new 
 
 The tool never opens a socket. Inputs and outputs are local file paths, and the QR renderer writes to stdout only. If you need to move a signed PSBT to a broadcasting device, copy the file or scan the rendered QR block yourself.
 
+## Known Boundaries
+
+- This offline bitcoin signer does not broadcast transactions and holds no node connection.
+- Signing material is read from local files; hardware wallets and HSM backends are out of scope.
+- Only PSBT records produced by this tool are guaranteed to round-trip cleanly.
+- Fee estimation, coin selection, and UTXO discovery are left to the caller.
+- The QR renderer targets terminal output and is not a camera-based scanner.
