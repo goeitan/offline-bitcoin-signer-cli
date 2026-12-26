@@ -1,6 +1,6 @@
 {
   "name": "offlinebitcoin",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "description": "Offline Bitcoin transaction signer CLI for PSBT and raw transaction workflows",
   "type": "module",
   "bin": {
